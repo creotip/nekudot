@@ -49,8 +49,8 @@ Save as `~/Library/LaunchAgents/com.nekudot.plist` (fix the node path with `whic
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>com.nekudot</string>
-  <key>WorkingDirectory</key><string>/Users/ruslanelishaev/Desktop/projects/nekudot</string>
-  <key>ProgramArguments</key><array><string>/usr/local/bin/node</string><string>server.js</string></array>
+  <key>WorkingDirectory</key><string>/ABSOLUTE/PATH/TO/nekudot</string>
+  <key>ProgramArguments</key><array><string>/ABSOLUTE/PATH/TO/node</string><string>server.js</string></array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
 </dict></plist>
