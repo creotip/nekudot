@@ -1,0 +1,17 @@
+# family data: never commit
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# dependencies and build output (rebuild with `npm run build`)
+node_modules/
+/public/
+web/dist/
+
+# local tooling and OS files
+.claude/
+.DS_Store
+*.log
+.env
+.env.*

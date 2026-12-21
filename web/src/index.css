@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/karantina/hebrew-700.css";
+@import "@fontsource/karantina/latin-700.css";
+@import "@fontsource/rubik/hebrew-400.css";
+@import "@fontsource/rubik/hebrew-500.css";
+@import "@fontsource/rubik/hebrew-700.css";
+@import "@fontsource/rubik/latin-400.css";
+@import "@fontsource/rubik/latin-500.css";
+@import "@fontsource/rubik/latin-700.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-heading: "Karantina", "Rubik", sans-serif;
+  --font-display: "Karantina", "Rubik", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line: var(--line);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-cherry: var(--cherry);
+  --color-sky: var(--sky);
+  --color-bubble: var(--bubble);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.8);
+}
+
+/* Board-game palette: midnight ink outlines, sunflower, tomato, grass, sky, bubblegum on chalk-blue */
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+  --line: #14213d;
+  --background: #e9f3ff;
+  --foreground: #14213d;
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #ffc42e;
+  --primary-foreground: #14213d;
+  --secondary: #dbeafe;
+  --secondary-foreground: #14213d;
+  --muted: #dbeafe;
+  --muted-foreground: #556487;
+  --accent: #ffc42e;
+  --accent-foreground: #14213d;
+  --destructive: #d8402a;
+  --border: #bcd3f0;
+  --input: #14213d;
+  --ring: #3aa0ff;
+  --sun: #ffc42e;
+  --mint: #16a064;
+  --cherry: #f2523a;
+  --sky: #3aa0ff;
+  --bubble: #ff8fb8;
+}
+
+/* theme.ts always resolves auto/light/dark into data-theme on <html> */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --line: #040815;
+  --background: #0e1630;
+  --foreground: #eef3ff;
+  --card: #19244a;
+  --card-foreground: #eef3ff;
+  --popover: #19244a;
+  --popover-foreground: #eef3ff;
+  --secondary: #243262;
+  --secondary-foreground: #eef3ff;
+  --muted: #243262;
+  --muted-foreground: #9fb2dd;
+  --border: #2b3a6e;
+  --input: #5f73b3;
+  --mint: #34d399;
+  --cherry: #ff7a63;
+  --destructive: #ff7a63;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; -webkit-tap-highlight-color: transparent; }
+  html { @apply font-sans; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 11%, transparent) 1.2px, transparent 1.4px);
+    background-size: 24px 24px;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  button { cursor: pointer; }
+  h1, h2, h3 { @apply font-display; font-weight: 700; letter-spacing: 0.01em; }
+.font-display { font-weight: 700; }
+}
+
+/* thick outline + hard drop shadow: the whole look */
+@utility toy {
+  border: 2.5px solid var(--line);
+  box-shadow: 0 5px 0 var(--line);
+}
+@utility toy-sm {
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+}
+/* physical button: sinks into its own shadow */
+@utility press {
+  transition: transform 90ms ease, box-shadow 90ms ease;
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--line); }
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* numbers and +/- amounts must never flip in RTL */
+.num { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }

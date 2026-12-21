@@ -1,0 +1,15 @@
+{
+  "name": "nekudot",
+  "version": "1.0.0",
+  "description": "נקודות – family behaviour points tracker (zero dependencies, Node 22+ with built-in SQLite)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "build": "npm --prefix web ci && npm --prefix web run build"
+  }
+}
